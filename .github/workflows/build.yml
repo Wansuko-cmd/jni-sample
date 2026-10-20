@@ -1,0 +1,21 @@
+name: build
+
+on:
+  push:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Build native library
+        run: make -C lib/cpp
+
+      - name: Run sample
+        run: ./gradlew :sample:run
