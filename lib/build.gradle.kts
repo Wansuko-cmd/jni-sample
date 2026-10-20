@@ -3,5 +3,5 @@ plugins {
 }
 
 sourceSets.main {
-    resources.srcDir("cpp/build")
+    resources.srcDir("rs/target/release")
 }

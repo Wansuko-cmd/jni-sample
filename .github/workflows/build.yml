@@ -15,7 +15,8 @@ jobs:
           java-version: 17
 
       - name: Build native library
-        run: make -C lib/cpp
+        working-directory: lib/rs
+        run: cargo build --release
 
       - name: Run sample
         run: ./gradlew :sample:run
