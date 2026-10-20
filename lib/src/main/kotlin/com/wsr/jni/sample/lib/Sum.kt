@@ -1,24 +1,5 @@
 package com.wsr.jni.sample.lib
 
-import java.nio.file.Files
-import java.nio.file.StandardCopyOption
-
-private const val LIB_NAME = "libjnisample"
-
-private val nativeLib by lazy {
-    // jarファイル内に保存したsoファイルを一時ファイルに書き出し
-    val lib = Files
-        .createTempFile(LIB_NAME, ".so")
-        .also { tmp ->
-            NativeLib::class.java
-                .getResourceAsStream("/$LIB_NAME.so")!!
-                .use { Files.copy(it, tmp, StandardCopyOption.REPLACE_EXISTING) }
-        }
-
-    // 一時ファイルに書き出したsoファイルを読み込み
-    System.load(lib.toAbsolutePath().toString())
-
-    NativeLib()
-}
+private val nativeLib = NativeLib()
 
 fun sum(values: FloatArray): Float = nativeLib.sum(values)
