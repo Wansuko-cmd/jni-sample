@@ -1,11 +1,11 @@
 use jni::JNIEnv;
-use jni::objects::{JFloatArray, JObject, ReleaseMode};
+use jni::objects::{JClass, JFloatArray, ReleaseMode};
 use jni::sys::jfloat;
 
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_com_wsr_jni_sample_lib_NativeLib_sum(
+pub extern "system" fn Java_com_wsr_jni_sample_lib_NativeLibKt_sum(
     mut env: JNIEnv,
-    _this: JObject,
+    _class: JClass,
     x: JFloatArray,
 ) -> jfloat {
     unsafe {
